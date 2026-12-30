@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # valores públicos por natureza; sem isso o scanner de segredos pode barrar o build
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_KEY_PUBLISH,SUPABASE_URL,SUPABASE_ANON_KEY,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_APP_URL,NEXT_PUBLIC_OAUTH_ENABLED,EB_GROUP_ID,ROBLOX_GROUP_ID,VERIFY_MODE,ROBLOX_OAUTH_CLIENT_ID"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
